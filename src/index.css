@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import "@scholarkit/editor/tokens.css";
+@import "@scholarkit/updates/updates.css";
+@import "@scholarkit/menu/menu.css";
+@import "@scholarkit/account-menu/account-menu.css";
+@import "@scholarkit/small-app/frame.css";
+@import "@scholarkit/project-files/project-files.css";
+@import "@scholarkit/formula-sheet/formula.css";
+/* The classes of the editor package's dialogs and dropdowns. */
+@source "../node_modules/@scholarkit/editor/src/components/Dialog.tsx";
+@source "../node_modules/@scholarkit/editor/src/components/Select.tsx";
+@source "../node_modules/@scholarkit/project-files/src";
+
+/* ---------- Formula's color: jade (#1A8458) ---------- */
+:root {
+  --brand: oklch(54.5% 0.115 160);
+  --primary: oklch(54.5% 0.115 160);
+  --primary-fill: oklch(54.5% 0.115 160);
+  --primary-edge: oklch(47.5% 0.1 160);
+  --ring: oklch(54.5% 0.115 160);
+  --selection: oklch(92.5% 0.04 160);
+  --tint: oklch(54.5% 0.115 160);
+  --tint-foreground: oklch(46.5% 0.105 160);
+  --tint-soft: oklch(54.5% 0.115 160 / 10%);
+  --tint-edge: oklch(54.5% 0.115 160 / 30%);
+  --canvas: oklch(97.6% 0.003 326);
+}
+.dark {
+  --brand: oklch(77% 0.105 160);
+  --primary: oklch(77% 0.105 160);
+  --primary-fill: oklch(77% 0.105 160);
+  --primary-edge: color-mix(in oklab, var(--primary-fill) 80%, black);
+  --ring: oklch(77% 0.105 160);
+  --selection: oklch(77% 0.105 160 / 35%);
+  --tint: oklch(77% 0.105 160);
+  --tint-foreground: oklch(84% 0.075 160);
+  --tint-soft: oklch(77% 0.105 160 / 15%);
+  --tint-edge: oklch(77% 0.105 160 / 35%);
+  --canvas: oklch(11.5% 0.007 326);
+}
+
+/* ---------- The header ---------- */
+.bar {
+  position: relative;
+}
+.bar-home,
+.bar-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.bar-home {
+  flex: none;
+}
+.logo path {
+  fill: none;
+  stroke: #1a8458;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 52;
+}
+/* The icon keeps its own color on dark paper. */
+.logo-tile {
+  fill: #1a8458;
+}
+.bar-switch {
+  gap: 5px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.bar-switch:hover {
+  background: var(--muted);
+}
+.bar-switch span {
+  overflow: hidden;
+  max-width: 230px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bar-switch svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--muted-foreground);
+}
+.bar-new {
+  padding: 0 8px;
+}
+
+/* ---------- The start page ---------- */
+.start-kinds {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.start-own {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+.start-own > button:first-child span {
+  overflow: hidden;
+  padding-right: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.start-examples .start-close {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  place-items: center;
+  opacity: 0;
+}
+.start-own:hover .start-close,
+.start-close:focus-visible {
+  opacity: 1;
+}
+
+/* ---------- What an example looks like, on the start page ---------- */
+.example-preview {
+  display: grid;
+  gap: 10px;
+  width: 340px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+/* ---------- Which project a sheet is in ---------- */
+.bar-saved {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-size: 12.5px;
+}
+.bar-saved svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.bar-saved span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bar-saved:hover {
+  color: var(--foreground);
+}
+
+@media (max-width: 1180px) {
+  .bar .button:not(.is-quiet) {
+    width: 32px;
+    padding: 0;
+  }
+  .bar .button:not(.is-quiet) span {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .bar .bar-new {
+    width: 32px;
+    padding: 0;
+  }
+  .bar .bar-new span,
+  .bar-saved span {
+    display: none;
+  }
+  .export-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .bar-home,
+  .bar-link,
+  .bar-slash {
+    display: none;
+  }
+  .bar {
+    gap: 4px;
+    padding: 0 10px;
+  }
+  .bar-switch span {
+    max-width: 90px;
+  }
+}
