@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-29)
 
 - **Formula** is our app for math, in your browser at formula.scholarkit.app.
 - **Sheets**: write formulas under each other, with text between them. Formula solves equations, inequalities and systems, takes derivatives, integrals and limits, and works with matrices and differential equations.
