@@ -12,9 +12,6 @@
 	# of the account comes from one: Scholarkit's account host, or where someone signed in.
 	header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
 
-	# Formula isn't shown to anyone yet: search engines leave it out.
-	header X-Robots-Tag "noindex, nofollow"
-
 	# Vite puts a content hash in these file names.
 	handle /assets/* {
 		header Cache-Control "public, max-age=31536000, immutable"
